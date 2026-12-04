@@ -80,3 +80,68 @@ def load_cmhc_rent_table(path: Path = RAW_FILE) -> pd.DataFrame:
         text = raw_bytes.decode("cp1252")
     return parse_cmhc_rent_table(text)
 
+HISTORY_FILE = (
+    Path("data/raw")
+    / "cmhc_hist_avg_rent_bedroom_toronto-cma_1990-2025_october_row-apartment.csv"
+)
+
+
+def parse_cmhc_metro_history(text: str) -> pd.DataFrame:
+    """Parse the 'Historical Average Rents by Bedroom Type' export (metro level)."""
+    rows = list(csv.reader(io.StringIO(text)))
+
+    cma = rows[0][0].split("—")[0].strip()
+    match = re.match(r"^\d{4} to \d{4} (.+) (\w+)$", rows[1][0].strip())
+    if match is None:
+        raise ValueError(f"Unexpected period line: {rows[1][0]!r}")
+    structure_type = match.group(1)
+
+    labels = [cell.strip() for cell in rows[2][1::2] if cell.strip()]
+    unknown = [label for label in labels if label not in BEDROOM_TYPES]
+    if unknown:
+        raise ValueError(f"Unknown bedroom labels: {unknown}")
+
+    records = []
+    for row in rows[3:]:
+        if not row or not row[0].strip():
+            break  # blank line: footnotes follow
+        period = re.match(r"^(\d{4}) (\w+)$", row[0].strip())
+        if period is None:
+            raise ValueError(f"Unexpected period label: {row[0]!r}")
+        year, month_name = period.groups()
+        survey_month = pd.to_datetime(f"{month_name} {year}").strftime("%Y-%m")
+
+        for i, label in enumerate(labels):
+            raw_rent = row[1 + 2 * i].strip()
+            grade = row[2 + 2 * i].strip() if len(row) > 2 + 2 * i else ""
+            suppressed = raw_rent == SUPPRESSED
+
+            if suppressed:
+                avg_rent, reliability = float("nan"), None
+            else:
+                if grade not in VALID_GRADES:
+                    raise ValueError(f"Bad grade {grade!r} for {row[0]} / {label}")
+                avg_rent, reliability = float(raw_rent.replace(",", "")), grade
+
+            records.append(
+                {
+                    "cma": cma,
+                    "survey_month": survey_month,
+                    "bedroom_type": BEDROOM_TYPES[label],
+                    "avg_rent": avg_rent,
+                    "reliability": reliability,
+                    "is_suppressed": suppressed,
+                    "structure_type": structure_type,
+                }
+            )
+    return pd.DataFrame(records)
+
+
+def load_cmhc_metro_history(path: Path = HISTORY_FILE) -> pd.DataFrame:
+    """Read the raw historical export and return the tidy table."""
+    raw_bytes = Path(path).read_bytes()
+    try:
+        text = raw_bytes.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        text = raw_bytes.decode("cp1252")
+    return parse_cmhc_metro_history(text)

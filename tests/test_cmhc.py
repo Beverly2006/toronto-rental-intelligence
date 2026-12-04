@@ -1,3 +1,9 @@
+from src.pipeline.cmhc import (
+    load_cmhc_metro_history,
+    load_cmhc_rent_table,
+    parse_cmhc_metro_history,
+    parse_cmhc_rent_table,
+)
 import pandas as pd
 import pytest
 
@@ -70,3 +76,46 @@ def test_loader_handles_windows_1252_encoding(tmp_path):
 
     assert df["cma"].iloc[0] == "Toronto"
     assert len(df) == 15
+
+SAMPLE_HISTORY = '''Toronto — Historical Average Rents by Bedroom Type  
+1990 to 2025 Row / Apartment October
+,Studio,,1 Bedroom,,2 Bedroom,,3 Bedroom +,,Total,,
+1990 October,454,a ,559,a ,689,a ,842,a ,634,a ,
+2020 October,"1,204",a ,"1,421",a ,**,,"1,854",a ,"1,536",a ,
+
+Notes
+Source,CMHC Rental Market Survey
+'''
+
+
+def test_history_parses_rents_with_and_without_commas():
+    df = parse_cmhc_metro_history(SAMPLE_HISTORY)
+    row = df[(df["survey_month"] == "1990-10") & (df["bedroom_type"] == "studio")]
+    assert row["avg_rent"].iloc[0] == 454
+    row = df[(df["survey_month"] == "2020-10") & (df["bedroom_type"] == "studio")]
+    assert row["avg_rent"].iloc[0] == 1204
+
+
+def test_history_suppressed_value_and_row_count():
+    df = parse_cmhc_metro_history(SAMPLE_HISTORY)
+    assert len(df) == 10
+    assert df["is_suppressed"].sum() == 1
+    assert df["avg_rent"].isna().sum() == 1
+
+
+def test_history_real_file_sanity():
+    df = load_cmhc_metro_history()
+    assert len(df) == 180
+    assert not df.duplicated(["survey_month", "bedroom_type"]).any()
+    assert df["avg_rent"].between(300, 3000).all()
+
+
+def test_2025_history_matches_zone_table_metro_total():
+    zones = load_cmhc_rent_table()
+    totals = zones[zones["is_cma_total"]].set_index("bedroom_type")["avg_rent"]
+    history = load_cmhc_metro_history()
+    latest = history[history["survey_month"] == "2025-10"]
+    latest = latest.set_index("bedroom_type")["avg_rent"]
+    pd.testing.assert_series_equal(
+        totals.sort_index(), latest.sort_index(), check_names=False
+    )
