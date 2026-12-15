@@ -1,4 +1,5 @@
 from src.pipeline.cmhc import (
+    load_all_zone_years,
     load_cmhc_metro_history,
     load_cmhc_rent_table,
     parse_cmhc_metro_history,
@@ -119,3 +120,18 @@ def test_2025_history_matches_zone_table_metro_total():
     pd.testing.assert_series_equal(
         totals.sort_index(), latest.sort_index(), check_names=False
     )
+
+def test_all_zone_years_combined_and_consistent():
+    df = load_all_zone_years()
+    assert df["survey_month"].nunique() >= 4
+    assert not df.duplicated(["survey_month", "zone", "bedroom_type"]).any()
+    assert (df["structure_type"] == "Apartment").all()
+    assert df.groupby("survey_month")["zone"].nunique().nunique() == 1
+
+
+def test_mismatched_file_name_and_month_is_rejected(tmp_path):
+    # SAMPLE says October 2025, but the file name claims 2019
+    path = tmp_path / "cmhc_avg_rent_zone_bedroom_2019-10_apartment.csv"
+    path.write_bytes(SAMPLE.encode("cp1252"))
+    with pytest.raises(ValueError):
+        load_all_zone_years(tmp_path)

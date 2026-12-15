@@ -145,3 +145,29 @@ def load_cmhc_metro_history(path: Path = HISTORY_FILE) -> pd.DataFrame:
     except UnicodeDecodeError:
         text = raw_bytes.decode("cp1252")
     return parse_cmhc_metro_history(text)
+
+def load_all_zone_years(
+    directory: Path = Path("data/raw"),
+    pattern: str = "cmhc_avg_rent_zone_bedroom_*-10_apartment.csv",
+) -> pd.DataFrame:
+    """Load every yearly zone export and combine them, with consistency checks."""
+    files = sorted(Path(directory).glob(pattern))
+    if not files:
+        raise FileNotFoundError(f"No files match {pattern} in {directory}")
+
+    tables = []
+    for f in files:
+        df = load_cmhc_rent_table(f)
+        file_year = re.search(r"_(\d{4})-10_", f.name).group(1)
+        if not (df["survey_month"] == f"{file_year}-10").all():
+            raise ValueError(f"{f.name}: file name year does not match contents")
+        tables.append(df)
+
+    combined = pd.concat(tables, ignore_index=True)
+
+    zone_lists = combined.groupby("survey_month")["zone"].agg(frozenset)
+    if zone_lists.nunique() != 1:
+        raise ValueError("Zone list differs between survey months")
+    if combined.duplicated(["survey_month", "zone", "bedroom_type"]).any():
+        raise ValueError("Duplicate zone / bedroom / month rows")
+    return combined

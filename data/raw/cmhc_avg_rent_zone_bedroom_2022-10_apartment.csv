@@ -1,0 +1,42 @@
+Toronto — Average Rent by Bedroom Type by Zone
+October 2022 Apartment
+,Studio,,1 Bedroom,,2 Bedroom,,3 Bedroom +,,Total,,
+Toronto (Central),"1,496",a ,"1,800",a ,"2,503",b ,"3,345",b ,"1,949",a ,
+Toronto (East),"1,169",b ,"1,415",a ,"1,771",a ,"2,047",b ,"1,495",a ,
+Toronto (North),"1,387",a ,"1,719",a ,"2,146",a ,"2,926",b ,"1,813",a ,
+Toronto (West),"1,176",b ,"1,485",a ,"1,899",a ,"2,463",b ,"1,568",a ,
+Etobicoke (South),"1,115",a ,"1,326",a ,"1,550",a ,"1,822",b ,"1,419",a ,
+Etobicoke (Central),"1,409",a ,"1,650",a ,"1,966",a ,"2,162",a ,"1,890",a ,
+Etobicoke (North),"1,090",c ,"1,410",a ,"1,691",b ,"1,942",b ,"1,704",b ,
+York,"1,161",b ,"1,493",a ,"1,732",a ,"2,380",c ,"1,595",a ,
+East York,"1,181",b ,"1,346",a ,"1,631",a ,"1,923",a ,"1,481",a ,
+Scarborough (Central),"1,169",b ,"1,441",a ,"1,620",a ,"1,788",a ,"1,546",a ,
+Scarborough (North),"1,175",b ,"1,372",a ,"1,551",a ,"1,776",a ,"1,514",a ,
+Scarborough (East),"1,328",b ,"1,391",a ,"1,527",a ,"1,755",a ,"1,520",a ,
+North York (Southeast),"1,138",b ,"1,482",a ,"1,769",a ,"2,059",a ,"1,693",a ,
+North York (Northeast),"1,317",a ,"1,612",a ,"1,935",a ,"2,271",b ,"1,876",a ,
+North York (Southwest),"1,139",b ,"1,405",a ,"1,716",a ,"2,182",b ,"1,610",a ,
+North York (N.Central),"1,147",b ,"1,497",a ,"1,759",a ,"2,010",b ,"1,703",a ,
+North York (Northwest),"1,075",b ,"1,310",a ,"1,571",a ,"1,734",a ,"1,492",a ,
+Mississauga (South),"1,160",b ,"1,420",a ,"1,591",a ,"1,789",b ,"1,519",a ,
+Mississauga (Northwest),"1,317",b ,"1,631",a ,"1,777",a ,"1,806",a ,"1,719",a ,
+Mississauga (Northeast),"1,073",b ,"1,485",a ,"1,683",a ,"1,857",a ,"1,614",a ,
+Brampton (West),"1,166",c ,"1,432",a ,"1,613",a ,"1,714",b ,"1,536",a ,
+Brampton (East),"1,339",a ,"1,642",a ,"1,794",a ,"2,000",a ,"1,772",a ,
+Oakville,"1,161",b ,"1,542",a ,"1,887",a ,"2,058",a ,"1,779",a ,
+Caledon,**,,**,,**,,**,,**,,
+Richmond Hill/Vaughan/King,"1,315",b ,"1,348",a ,"1,580",b ,"2,031",b ,"1,522",b ,
+"Aurora, Newmkt, Whit-St.",815,c ,"1,376",a ,"1,450",a ,"1,793",a ,"1,424",a ,
+Markham,**,,"1,431",a ,"1,593",a ,"1,770",a ,"1,530",a ,
+Pickering/Ajax/Uxbridge,**,,"1,338",b ,"1,537",a ,"1,600",a ,"1,545",a ,
+Milton/Halton Hills,911,a ,"1,309",a ,"1,523",a ,"1,791",b ,"1,444",a ,
+Orangeville/Mono,**,,"1,269",a ,"1,455",a ,"1,588",c ,"1,372",a ,
+Bradford/West Gwillimbury/New Tecumseth,"1,069",d ,"1,051",a ,"1,278",b ,**,,"1,201",a ,
+Toronto,"1,306",a ,"1,527",a ,"1,779",a ,"2,041",a ,"1,660",a ,
+
+Notes
+"The following letter codes are used to indicate the reliability of the estimates: a — Excellent, b — Very good, c — Good, d — Poor (Use with Caution))"
+** — Data suppressed to protect confidentiality or data not statistically reliable
+++ — Change in rent is not statistically significant. This means that the change in rent is not statistically different than zero (0). (Applies only to % Change of Average Rent Tables).
+"CMA, CA and CSD definitions are based on 2021 Census Geography Definitions"
+Source,CMHC Rental Market Survey
