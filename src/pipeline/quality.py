@@ -56,7 +56,8 @@ CHECKS = [
         "warning",
         """
         SELECT a.zone, a.bedroom_type, a.year, b.avg_rent AS prev_rent, a.avg_rent,
-               ROUND(100 * (a.avg_rent - b.avg_rent) / b.avg_rent, 1) AS pct_change
+              ROUND(100 * (a.avg_rent - b.avg_rent) / b.avg_rent, 1) AS pct_change,
+               b.reliability AS prev_grade, a.reliability AS grade
         FROM zone_rents a
         JOIN zone_rents b
           ON a.zone = b.zone AND a.bedroom_type = b.bedroom_type AND a.year = b.year + 1
@@ -95,7 +96,7 @@ if __name__ == "__main__":
     for r in results:
         label = "PASS" if r.passed else ("FAIL" if r.severity == "error" else "WARN")
         print(f"{label}  {r.name}  ({len(r.failures)} rows)")
-        for row in r.failures[:10]:
+        for row in r.failures[:30]:
             print("        ", row)
 
     if any(r.severity == "error" and not r.passed for r in results):
