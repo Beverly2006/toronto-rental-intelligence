@@ -4,9 +4,13 @@ numpy==2.4.6
 packaging==26.3
 pandas==3.1.1
 pluggy==1.7.0
+psycopg==3.3.10
+psycopg-binary==3.3.10
 Pygments==2.21.0
 pytest==9.2.0
 python-dateutil==4.0.0
 python-dotenv==1.2.4
 ruff==0.17.6
+SQLAlchemy==2.1.10
+typing_extensions==4.16.0
 tzdata==2026.6
