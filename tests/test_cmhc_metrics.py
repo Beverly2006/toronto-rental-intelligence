@@ -1,7 +1,13 @@
 import pandas as pd
 import pytest
 
-from src.pipeline.cmhc_metrics import load_vacancy_table, parse_cmhc_zone_metric
+from src.pipeline.cmhc import load_all_zone_years
+from src.pipeline.cmhc_metrics import (
+    load_all_vacancy_years,
+    load_vacancy_table,
+    parse_cmhc_zone_metric,
+)
+
 
 VACANCY_SAMPLE = '''Toronto — Vacancy Rates by Bedroom Type by Zone
 October 2025 Apartment
@@ -63,3 +69,25 @@ def test_real_vacancy_file_sanity():
     assert df["value"].dropna().between(0, 30).all()
     assert (df["is_suppressed"] == df["value"].isna()).all()
     assert (df["survey_month"] == "2025-10").all()
+
+
+def test_all_vacancy_years_combined_and_consistent():
+    df = load_all_vacancy_years()
+    assert sorted(df["survey_month"].unique()) == [f"{y}-10" for y in range(2015, 2026)]
+    assert len(df) == 32 * 5 * 11
+    assert not df.duplicated(["survey_month", "zone", "bedroom_type"]).any()
+    assert df.groupby("survey_month")["zone"].nunique().nunique() == 1
+
+
+def test_mismatched_vacancy_file_name_and_month_is_rejected(tmp_path):
+    # VACANCY_SAMPLE says October 2025, but the file name claims 2019
+    path = tmp_path / "cmhc_vacancy_zone_bedroom_2019-10_apartment.csv"
+    path.write_bytes(VACANCY_SAMPLE.encode("cp1252"))
+    with pytest.raises(ValueError):
+        load_all_vacancy_years(tmp_path)
+
+
+def test_vacancy_zones_match_rent_zones():
+    vacancy_zones = set(load_all_vacancy_years()["zone"])
+    rent_zones = set(load_all_zone_years()["zone"])
+    assert vacancy_zones == rent_zones

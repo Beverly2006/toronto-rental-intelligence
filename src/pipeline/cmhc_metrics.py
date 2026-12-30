@@ -79,3 +79,29 @@ def parse_cmhc_zone_metric(text: str, metric: str, title_contains: str) -> pd.Da
 def load_vacancy_table(path: Path = VACANCY_2025) -> pd.DataFrame:
     """Read one vacancy-rate export (percent) and return the tidy table."""
     return parse_cmhc_zone_metric(read_cmhc_text(path), "vacancy_rate", "Vacancy Rates")
+
+def load_all_vacancy_years(
+    directory: Path = Path("data/raw"),
+    pattern: str = "cmhc_vacancy_zone_bedroom_*-10_apartment.csv",
+) -> pd.DataFrame:
+    """Load every yearly vacancy export and combine them, with consistency checks."""
+    files = sorted(Path(directory).glob(pattern))
+    if not files:
+        raise FileNotFoundError(f"No files match {pattern} in {directory}")
+
+    tables = []
+    for f in files:
+        df = load_vacancy_table(f)
+        file_year = re.search(r"_(\d{4})-10_", f.name).group(1)
+        if not (df["survey_month"] == f"{file_year}-10").all():
+            raise ValueError(f"{f.name}: file name year does not match contents")
+        tables.append(df)
+
+    combined = pd.concat(tables, ignore_index=True)
+
+    zone_lists = combined.groupby("survey_month")["zone"].agg(frozenset)
+    if zone_lists.nunique() != 1:
+        raise ValueError("Zone list differs between survey months")
+    if combined.duplicated(["survey_month", "zone", "bedroom_type"]).any():
+        raise ValueError("Duplicate zone / bedroom / month rows")
+    return combined

@@ -1,0 +1,42 @@
+Toronto — Vacancy Rates by Bedroom Type by Zone
+October 2020 Apartment
+,Studio,,1 Bedroom,,2 Bedroom,,3 Bedroom +,,Total,,
+Toronto (Central),7.2,b ,7.1,b ,7.4,c ,**,,7.3,b ,
+Toronto (East),5.3,d ,4.1,c ,3.7,d ,**,,4.1,c ,
+Toronto (North),4.6,b ,4.3,a ,4.1,b ,3.8,d ,4.3,b ,
+Toronto (West),5.9,c ,6.2,b ,5.3,c ,**,,6.2,b ,
+Etobicoke (South),2.0,b ,4.4,c ,3.1,d ,**,,3.6,c ,
+Etobicoke (Central),7.4,c ,3.6,b ,2.4,a ,0.8,a ,2.6,a ,
+Etobicoke (North),**,,2.2,b ,1.5,a ,1.2,a ,1.5,a ,
+York,6.9,c ,3.0,b ,3.5,d ,0.7,a ,3.4,b ,
+East York,4.6,d ,4.0,b ,2.1,a ,2.8,c ,3.3,b ,
+Scarborough (Central),4.4,c ,2.5,a ,1.5,a ,0.9,a ,2.0,a ,
+Scarborough (North),4.9,d ,3.3,b ,2.1,a ,1.9,c ,2.5,a ,
+Scarborough (East),**,,2.5,a ,1.0,a ,0.8,a ,1.6,b ,
+North York (Southeast),**,,3.5,b ,1.7,a ,1.7,b ,2.4,a ,
+North York (Northeast),**,,4.1,b ,2.3,b ,2.6,c ,3.0,a ,
+North York (Southwest),**,,2.4,a ,1.6,b ,**,,2.1,a ,
+North York (N.Central),6.2,c ,4.0,b ,1.7,a ,0.7,a ,2.4,a ,
+North York (Northwest),4.6,d ,2.2,a ,1.1,a ,1.2,a ,1.6,a ,
+Mississauga (South),3.9,d ,2.3,a ,1.5,a ,2.2,c ,1.9,a ,
+Mississauga (Northwest),**,,3.0,b ,2.7,a ,1.5,a ,2.6,a ,
+Mississauga (Northeast),1.9,c ,4.3,b ,2.4,a ,1.8,b ,2.9,a ,
+Brampton (West),**,,2.6,b ,2.3,b ,1.4,a ,2.5,a ,
+Brampton (East),**,,3.2,c ,2.4,b ,0.8,a ,2.4,b ,
+Oakville,**,,2.4,b ,3.8,c ,0.9,a ,3.0,c ,
+Caledon,**,,**,,**,,**,,**,,
+Richmond Hill/Vaughan/King,0.0,d ,1.7,b ,3.2,d ,0.0,d ,2.2,b ,
+"Aurora, Newmkt, Whit-St.",0.0,d ,1.4,a ,0.3,b ,0.0,d ,0.8,a ,
+Markham,**,,2.7,a ,3.7,c ,1.0,a ,3.1,b ,
+Pickering/Ajax/Uxbridge,**,,4.6,d ,1.9,c ,1.0,a ,1.7,c ,
+Milton/Halton Hills,**,,2.7,c ,0.7,a ,0.0,d ,1.5,a ,
+Orangeville/Mono,**,,0.7,b ,**,,**,,1.0,d ,
+Bradford/West Gwillimbury/New Tecumseth,**,,0.0,d ,1.6,c ,2.1,b ,1.1,a ,
+Toronto,5.5,a ,4.0,a ,2.7,a ,2.2,a ,3.4,a ,
+
+Notes
+"The following letter codes are used to indicate the reliability of the estimates: a — Excellent, b — Very good, c — Good, d — Poor (Use with Caution))"
+** — Data suppressed to protect confidentiality or data not statistically reliable
+++ — Change in rent is not statistically significant. This means that the change in rent is not statistically different than zero (0). (Applies only to % Change of Average Rent Tables).
+"CMA, CA and CSD definitions are based on 2016 Census Geography Definitions"
+Source,CMHC Rental Market Survey
