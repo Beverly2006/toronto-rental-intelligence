@@ -10,7 +10,7 @@ def test_city_zone_list_has_17_zones_all_present_in_data():
 def test_metro_total_rows_are_excluded():
     df = build_zone_rents()
     assert not df["is_cma_total"].any()
-    assert len(df) == 31 * 11 * 5
+    assert len(df) == 31 * 12 * 5
 
 
 def test_caledon_is_flagged_never_published_and_outside_city():
