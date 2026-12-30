@@ -30,7 +30,9 @@ def last_year_baseline(rows: pd.DataFrame, test_years) -> pd.DataFrame:
     return test.merge(prev, on=KEYS + ["year"], how="left")
 
 
-def metro_trend_baseline(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFrame:
+def metro_trend_baseline(
+    train: pd.DataFrame, test: pd.DataFrame, recent_years: int | None = None
+) -> pd.DataFrame:
     # Caveat: the metro series covers Row / Apartment, the zone files Apartment only.
     metro = load_cmhc_metro_history()
     metro["year"] = metro["survey_month"].str[:4].astype(int)
@@ -38,6 +40,8 @@ def metro_trend_baseline(train: pd.DataFrame, test: pd.DataFrame) -> pd.DataFram
     metro = metro.rename(columns={"avg_rent": "metro_rent"})
 
     train = train.merge(metro, on=["bedroom_type", "year"])
+    if recent_years:
+        train = train[train["year"] > train["year"].max() - recent_years]
     ratio = (
         (train["avg_rent"] / train["metro_rent"])
         .groupby([train["zone"], train["bedroom_type"]])
